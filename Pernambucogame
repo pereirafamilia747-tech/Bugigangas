@@ -1,0 +1,220 @@
+# Importação do módulo pygame
+import pygame 
+
+pygame.init()
+
+# 1. Configurações da Tela
+WIDTH = 800
+HEIGHT = 600
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("A Invasão em Pernambuco (1630)")
+
+# Fontes para texto e nomes
+fonte_nome = pygame.font.SysFont(None, 28, bold=True)
+fonte_texto = pygame.font.SysFont(None, 24)
+
+# Cores
+cor_branca = (255, 255, 255)
+cor_fundo = (30, 30, 30)
+
+# Historia
+historia = {
+    # --- ATO 1: A INVASÃO EM OLINDA (1630) ---
+    "inicio": {
+        "personagem": "Matias de Albuquerque",
+        "skin": "matias.jpg",
+        "texto": "Fevereiro de 1630. A frota holandesa com 66 navios surge na costa!\nSoldado, o poder de fogo dos canhões das caravelas é esmagador.\nQual é o nosso plano de ação imediato?",
+        "imagem": "Olindaholandeses.jpg",
+        "opcoes": [
+            {"texto": "1. Tentar conter o desembarque nas praias de Olinda.", "proxima_cena": "defesa_olinda"},
+            {"texto": "2. Queimar os armazéns de açúcar e recuar para a mata.", "proxima_cena": "recuo_arraial"}
+        ]
+    },
+
+    # --- ATO 2A: DEFESA DAS PRAIAS ---
+    "defesa_olinda": {
+        "personagem": "Henrique Dias",
+        "skin": "heriq.jpg",
+        "texto": "Meu Terço de libertos sustentou a linha de frente quanto pôde,\nmas a vila de Olinda foi tomada pelas chamas e pelos canhões inimigos!\nNão há como resistir no litoral!",
+        "imagem": "defesaolinda.jpg",
+        "opcoes": [ 
+            {"texto": "1. Recuar imediatamente para o interior no Arraial.", "proxima_cena": "recuo_arraial"},
+            {"texto": "2. Tentar manter o controle dos fortes em Recife.", "proxima_cena": "derrota_recife"}
+        ]
+    },
+
+    "derrota_recife": {
+        "personagem": "Matias de Albuquerque",
+        "skin": "matias.jpg",
+        "texto": "Ficamos encurralados nas pontes de Recife sem suprimentos.\nSem acesso ao interior, nossa resistência na costa ruiu.",
+        "imagem": "derrotarecife.jpeg",
+        "opcoes": [ 
+            {"texto": "1. Voltar ao início e mudar a estratégia.", "proxima_cena": "inicio"}
+        ]
+    },
+
+    # --- ATO 2B: O ARRAIAL DO BOM JESUS (1630-1632) ---
+    "recuo_arraial": {
+        "personagem": "Filipe Camarão",
+        "skin": "fili.jpeg",
+        "texto": "Vocês chegaram ao Arraial do Bom Jesus! Minhas forças Potiguaras\nestão prontas para iniciar a 'Guerra de Emboscadas' na mata fechada.\nComo vamos golpear os invasores?",
+        "imagem": "bomjesus.jpg",
+        "opcoes": [
+            {"texto": "1. Cortar os comboios de suprimentos que alimentam Recife.", "proxima_cena": "vitoria_emboscada"},
+            {"texto": "2. Enfrentar o exército inimigo em campo aberto.", "proxima_cena": "derrota_campo"}
+        ]
+    },
+
+    "derrota_campo": {
+        "personagem": "Henrique Dias",
+        "skin": "heriq.jpg",
+        "texto": "Em campo aberto, a disciplina e o número de mosquetes dos holandeses levaram a melhor...\nPrecisamos da proteção da mata para vencer!",
+        "imagem": "vitoriacampoholanda.jpg",
+        "opcoes": [
+            {"texto": "1. Voltar ao início.", "proxima_cena": "inicio"}
+        ]
+    },
+
+    # --- ATO 3: A TRAIÇÃO DE CALABAR E A QUEDA DO ARRAIAL (1632-1635) ---
+    "vitoria_emboscada": {
+        "personagem": "Filipe Camarão",
+        "skin": "fili.jpeg",
+        "texto": "As emboscadas funcionaram! Os holandeses estão famintos no litoral.\nPorém, fomos informados de que o luso-brasileiro Calabar mudou de lado\ne revelou todos os caminhos secretos do Arraial aos holandeses!",
+        "imagem": "bomjesus.jpg",
+        "opcoes": [
+            {"texto": "1. Resistir no Arraial até o último homem.", "proxima_cena": "cerco_arraial"},
+            {"texto": "2. Evacuar a população para o sul e planejar a insurreição.", "proxima_cena": "era_nassau"}
+        ]
+    },
+
+    "cerco_arraial": {
+        "personagem": "Matias de Albuquerque",
+        "skin": "matias.jpg",
+        "texto": "Guiados por Calabar, os holandeses cercaram o Arraial e cortaram nossa água.\nApós meses de cerco heroico, a fortaleza do Arraial do Bom Jesus caiu...",
+        "imagem": "bomjesus.jpg",
+        "opcoes": [
+            {"texto": "1. Reorganizar os planos a partir do início.", "proxima_cena": "inicio"}
+        ]
+    },
+
+    # --- ATO 4: A ERA NASSAU E A INSURREIÇÃO PERNAMBUCANA (1637-1645) ---
+    "era_nassau": {
+        "personagem": "Matias de Albuquerque",
+        "skin": "matias.jpg",
+        "texto": "Anos se passaram. Maurício de Nassau governou Recife, mas após sua saída,\nos donos de engenho cansaram-se dos abusos holandeses e iniciaram a insurreição!\nEm 1645, nos reunimos no Monte das Tabocas. Qual a estratégia?",
+        "imagem": "revolta.webp",
+        "opcoes": [
+            {"texto": "1. Emboscar a cavalaria holandesa dentro do canavial fechado.", "proxima_cena": "vitoria_tabocas"},
+            {"texto": "2. Esperar passivamente no topo do monte sem contra-atacar.", "proxima_cena": "derrota_tabocas"}
+        ]
+    },
+
+    "derrota_tabocas": {
+        "personagem": "Henrique Dias",
+        "skin": "heriq.jpg",
+        "texto": "Hesitamos demais e a artilharia inimiga nos cercou no morro.\nPerdemos uma oportunidade crucial de retomar o controle...",
+        "imagem": "tabocas.jpg",
+        "opcoes": [
+            {"texto": "1. Recuar e tentar novamente.", "proxima_cena": "inicio"}
+        ]
+    },
+
+    "vitoria_tabocas": {
+        "personagem": "Henrique Dias",
+        "skin": "heriq.jpg",
+        "texto": "Vitória nas Tabocas! Mesmo sem munição suficiente, usamos lanças de madeira e o canavial\npara derrotar as forças holandesas! Agora, todas as tropas marcham para os Guararapes!",
+        "imagem": "tabotoria.png",
+        "opcoes": [
+            {"texto": "1. Posicionar os combatentes nos desfiladeiros dos Morros dos Guararapes.", "proxima_cena": "batalha_guararapes"}
+        ]
+    },
+
+    # --- ATO 5: AS BATALHAS DOS GUARARAPES E A VITÓRIA FINAL (1648-1654) ---
+    "batalha_guararapes": {
+        "personagem": "Filipe Camarão",
+        "skin": "fili.jpeg",
+        "texto": "Nos Morros dos Guararapes, a fenda do terreno anula a vantagem numérica dos holandeses!\nO Terço de Libertos de Henrique Dias e meus guerreiros Potiguaras estão prontos para o ataque final!",
+        "imagem": "guara.jpeg",
+        "opcoes": [
+            {"texto": "1. Lançar a carga total de combate no estreito do morro!", "proxima_cena": "vitoria_final"}
+        ]
+    },
+
+    "vitoria_final": {
+        "personagem": "Matias de Albuquerque",
+        "skin": "matias.jpg",
+        "texto": "Vitória total nas Batalhas dos Guararapes!\nEm 1654, os holandeses assinaram a rendição na Campina da Taborda e deixaram Pernambuco.\nA união e a bravura do nosso povo expulsaram os invasores!",
+        "imagem": "saidaokinda.jpg",
+        "opcoes": [
+            {"texto": "1. Jogar novamente para explorar outros caminhos.", "proxima_cena": "inicio"}
+        ]
+    }
+}
+# 3. Estado Atual do Jogo
+cena_atual = "inicio"
+rodando = True
+relogio = pygame.time.Clock()
+
+# --- LOOP PRINCIPAL ---
+while rodando:
+    for evento in pygame.event.get():
+        if evento.type == pygame.QUIT:
+            rodando = False
+            
+        elif evento.type == pygame.KEYDOWN:
+            opcoes = historia[cena_atual]["opcoes"]
+            if evento.key == pygame.K_1 and len(opcoes) >= 1:
+                cena_atual = opcoes[0]["proxima_cena"]
+            elif evento.key == pygame.K_2 and len(opcoes) >= 2:
+                cena_atual = opcoes[1]["proxima_cena"]
+
+    # 1. Desenha o Fundo da Cena
+    try:
+        nome_imagem = historia[cena_atual]["imagem"]
+        imagem_fundo = pygame.image.load(nome_imagem)
+        imagem_fundo = pygame.transform.scale(imagem_fundo, (WIDTH, HEIGHT))
+        screen.blit(imagem_fundo, (0, 0))
+    except Exception as e:
+        screen.fill(cor_fundo)
+
+    # 2. Caixinha de Diálogo Transparente (Rodapé)
+    caixa_texto = pygame.Surface((700, 220))
+    caixa_texto.set_alpha(200)
+    caixa_texto.fill((0, 0, 0))
+    screen.blit(caixa_texto, (50, 350))
+
+    # 3. Skin / Retrato do Personagem
+    try:
+        arquivo_skin = historia[cena_atual]["skin"]
+        img_skin = pygame.image.load(arquivo_skin).convert_alpha()
+        img_skin = pygame.transform.scale(img_skin, (120, 180))
+        screen.blit(img_skin, (70, 370))
+    except Exception as erro:
+        print(f"Aviso: Não foi possível carregar a skin '{historia[cena_atual].get('skin')}': {erro}")
+
+    # 4. Nome do Personagem
+    nome_personagem = historia[cena_atual].get("personagem", "Narrador")
+    img_nome = fonte_nome.render(f"[{nome_personagem}]", True, (255, 215, 0))
+    screen.blit(img_nome, (210, 365))
+
+    # 5. Fala do Personagem (Texto)
+    texto_cena = historia[cena_atual]["texto"]
+    linhas = texto_cena.split('\n')
+    y_pos = 400
+    for linha in linhas:
+        imagem_texto = fonte_texto.render(linha, True, cor_branca)
+        screen.blit(imagem_texto, (210, y_pos))
+        y_pos += 25
+
+    # 6. Opções de Resposta
+    y_pos += 10
+    for opcao in historia[cena_atual]["opcoes"]:
+        imagem_opcao = fonte_texto.render(opcao["texto"], True, (255, 230, 100))
+        screen.blit(imagem_opcao, (210, y_pos))
+        y_pos += 30
+
+    # Atualiza a tela e limita a 30 FPS
+    pygame.display.flip()
+    relogio.tick(30)
+
+pygame.quit()
